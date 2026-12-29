@@ -1,6 +1,11 @@
-// random-quote-generator: direct, beginner-readable browser logic.
+// Margins quote deck: select a quote, move through the deck, and save favourites.
 const result=document.getElementById("result");
-const runApp=()=>{const value=document.getElementById("entry").value.trim();if(value===""){result.innerHTML="Enter a value first.";return;}result.innerHTML=value;};
-const saveItem=()=>{const value=document.getElementById("entry").value.trim();if(value===""){result.innerHTML="Enter a value first.";return;}let items=JSON.parse(localStorage.getItem("random-quote-generator-items")||"[]");items.push(value);localStorage.setItem("random-quote-generator-items",JSON.stringify(items));result.innerHTML="Saved: "+value;};
-const showItems=()=>{let items=JSON.parse(localStorage.getItem("random-quote-generator-items")||"[]");if(items.length>0){result.innerHTML=items.map((item,index)=>(index+1)+". "+item).join("<br>");}else{result.innerHTML="Nothing saved yet."; }};
-document.getElementById("controls").innerHTML="<input id=\"entry\" placeholder=\"Enter a value\"><button onclick=\"runApp()\">Continue</button><button onclick=\"saveItem()\">Save</button><button onclick=\"showItems()\">View saved</button>";
+const quotes=[{line:"It always seems impossible until it is done.",author:"Nelson Mandela"},{line:"Well done is better than well said.",author:"Benjamin Franklin"},{line:"Great things are done by a series of small things brought together.",author:"Vincent van Gogh"},{line:"The secret of getting ahead is getting started.",author:"Mark Twain"},{line:"Knowing yourself is the beginning of all wisdom.",author:"Aristotle"}];
+let current=0;let favourites=JSON.parse(localStorage.getItem("margins-favourites")||"[]");
+const showQuote=()=>{result.innerHTML="“"+quotes[current].line+"”<p>— "+quotes[current].author+"</p>";};
+const nextQuote=()=>{current=current+1;if(current>=quotes.length){current=0;}showQuote();};
+const previousQuote=()=>{current=current-1;if(current<0){current=quotes.length-1;}showQuote();};
+const saveQuote=()=>{favourites.push(quotes[current]);localStorage.setItem("margins-favourites",JSON.stringify(favourites));result.innerHTML+="<p>Saved to favourites.</p>";};
+const showFavourites=()=>{if(favourites.length===0){result.innerHTML="No saved quotes yet.";return;}let output="";for(let i=0;i<favourites.length;i++){output+="“"+favourites[i].line+"” — "+favourites[i].author+"<br><br>";}result.innerHTML=output;};
+document.getElementById("controls").innerHTML='<button onclick="previousQuote()">Previous</button><button onclick="nextQuote()">Next quote</button><button onclick="saveQuote()">Save favourite</button><button onclick="showFavourites()">Favourites</button>';
+showQuote();
